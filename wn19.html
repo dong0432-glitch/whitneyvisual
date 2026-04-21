@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whitney D — Visual Artist</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    background: #000;
+    color: #002FA7; /* 克莱因蓝 */
+    line-height: 1.6;
+}
+
+/* header */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+
+nav a {
+    margin-left: 20px;
+    font-size: 13px;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    opacity: 1;
+}
+
+/* hero */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 46px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+/* section */
+section {
+    padding: 140px 40px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* 标题 */
+h2 {
+    font-weight: 400;
+    margin-bottom: 50px;
+    opacity: 0.6;
+}
+
+/* gallery（关键改动）*/
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 更自由排版 */
+    gap: 25px;
+}
+
+/* 图片（保留原比例）*/
+.gallery img {
+    width: 100%;
+    height: auto; /* 🔥 不裁剪 */
+    cursor: pointer;
+
+    filter: brightness(0.95) contrast(1.05);
+    transition: all 0.4s ease;
+}
+
+/* hover（克制）*/
+.gallery img:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+/* 不同排版（关键）*/
+.gallery img.big {
+    grid-column: span 4;
+}
+
+.gallery img.float {
+    grid-column: span 2;
+}
+
+/* about */
+.about {
+    max-width: 600px;
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+/* footer */
+footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 14px;
+    opacity: 0.5;
+}
+
+/* lightbox */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>Whitney</div>
+    <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div>
+        <h1>Whitney Dong</h1>
+        <p>Photography & Moving Image</p>
+    </div>
+</div>
+
+<section id="work">
+    <h2>Selected Works</h2>
+
+    <div class="gallery">
+
+        <img src="微信图片_20260421124730_71_2.jpg" class="big" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124732_72_2.jpg" class="float" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124736_73_2.jpg" class="float" onclick="openLightbox(this.src)">
+
+        <img src="微信图片_20260421124738_74_2.jpg" class="float" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124739_75_2.jpg" class="big" onclick="openLightbox(this.src)">
+
+        <img src="微信图片_20260421124742_76_2.jpg" class="float" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124744_77_2.jpg" class="big" onclick="openLightbox(this.src)">
+
+        <img src="微信图片_20260421124747_78_2.jpg" class="float" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124749_79_2.jpg" class="float" onclick="openLightbox(this.src)">
+
+        <img src="微信图片_20260421124751_80_2.jpg" class="big" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124754_81_2.jpg" class="float" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124756_82_2.jpg" class="float" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124758_83_2.jpg" class="float" onclick="openLightbox(this.src)">
+
+        <img src="微信图片_20260421124800_84_2.jpg" class="float" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124803_85_2.jpg" class="float" onclick="openLightbox(this.src)">
+
+        <img src="微信图片_20260421124804_86_2.jpg" class="float" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124807_87_2.jpg" class="big" onclick="openLightbox(this.src)">
+
+        <img src="微信图片_20260421124810_88_2.jpg" class="float" onclick="openLightbox(this.src)">
+        <img src="微信图片_20260421124848_89_2.jpg" class="float" onclick="openLightbox(this.src)">
+
+    </div>
+</section>
+
+<section id="about">
+    <h2>About</h2>
+    <p class="about">
+        I work with photography and moving images to explore intimacy, distance, and fragmented memory.
+        My practice often focuses on subtle emotional shifts and the tension between presence and absence.
+    </p>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email: dzj8458@gmail.com</p>
+    <p>Instagram: @_whitneywn</p>
+</section>
+
+<footer>
+    © 2026 Whitney
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img">
+</div>
+
+<script>
+function openLightbox(src) {
+    document.getElementById('lightbox').style.display = 'flex';
+    document.getElementById('lightbox-img').src = src;
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
