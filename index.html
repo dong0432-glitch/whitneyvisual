@@ -143,6 +143,31 @@ footer {
     max-width: 90%;
     max-height: 90%;
 }
+    /* 手机优化（关键）*/
+@media (max-width: 768px) {
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr); /* 变2列 */
+        gap: 12px;
+    }
+
+    .gallery img.big {
+        grid-column: span 2; /* 大图占满一行 */
+    }
+
+    .gallery img.float {
+        grid-column: span 1;
+    }
+
+    section {
+        padding: 80px 20px; /* 边距收紧 */
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+}
 </style>
 </head>
 
